@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>どうぶつ変身カメラ 🐾</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <h1>🐾 どうぶつ変身カメラ</h1>
+            <p class="subtitle">変顔したり、ランダムで“あなたに似た動物”に変身しちゃうよ！</p>
+        </header>
+
+        <!-- 起動オーバーレイ -->
+        <div id="startScreen" class="start-screen">
+            <div class="start-card">
+                <div class="start-emoji">📸🐶🐱🐰</div>
+                <h2>カメラを起動してね</h2>
+                <p>顔を認識して、変顔をすると自動で動物に変身！<br>ボタンを押すと“似てる動物”にランダム変身もできるよ。</p>
+                <button id="startBtn" class="primary-btn big">カメラを起動する</button>
+                <p class="hint">※ カメラの使用を「許可」してください。映像は端末内だけで処理され、どこにも送信されません。</p>
+            </div>
+        </div>
+
+        <!-- カメラ表示エリア -->
+        <div class="stage" id="stage" hidden>
+            <div class="video-wrap" id="videoWrap">
+                <video id="video" playsinline muted autoplay></video>
+                <canvas id="overlay"></canvas>
+                <div id="flash" class="flash"></div>
+                <div id="animalBadge" class="animal-badge" hidden></div>
+                <div id="loading" class="loading">顔認識モデルを読み込み中…</div>
+            </div>
+
+            <div class="status-bar">
+                <span id="expressionLabel" class="chip">表情: -</span>
+                <span id="modeLabel" class="chip chip-mode">モード: 自動</span>
+            </div>
+
+            <div class="controls">
+                <button id="autoBtn" class="ctrl-btn" title="変顔で自動変身のON/OFF">😜 自動変身: ON</button>
+                <button id="transformBtn" class="ctrl-btn accent" title="似た動物にランダム変身">🎲 変身する</button>
+                <button id="shutterBtn" class="shutter" title="撮影">📷</button>
+                <button id="resetBtn" class="ctrl-btn" title="元の顔に戻す">🙂 もどす</button>
+                <button id="flipBtn" class="ctrl-btn" title="カメラ切替">🔄 切替</button>
+            </div>
+        </div>
+
+        <!-- 撮影結果 -->
+        <div id="resultScreen" class="result-screen" hidden>
+            <h2>撮れたよ！📸</h2>
+            <img id="resultImg" alt="撮影した写真" />
+            <p id="resultCaption" class="result-caption"></p>
+            <div class="result-controls">
+                <a id="downloadBtn" class="primary-btn" download="doubutsu-henshin.png">⬇️ 保存する</a>
+                <button id="retakeBtn" class="ctrl-btn">↩️ もう一度</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- face-api.js (顔検出・ランドマーク・表情認識) -->
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
