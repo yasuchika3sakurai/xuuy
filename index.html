@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>箱庭かくれんぼ 🌳 - 3D Hide &amp; Seek</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <!-- ゲーム中のHUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-box">
+        <span class="hud-label">のこり</span>
+        <span id="remaining" class="hud-value">0</span>
+        <span class="hud-unit">人</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">タイム</span>
+        <span id="timer" class="hud-value">60</span>
+        <span class="hud-unit">秒</span>
+      </div>
+      <button id="hintBtn" class="hint-btn">🔍 ヒント (-5秒)</button>
+    </div>
+
+    <p id="toast" class="toast hidden"></p>
+
+    <!-- スタート画面 -->
+    <div id="menu" class="overlay">
+      <div class="panel">
+        <h1>🌳 箱庭かくれんぼ</h1>
+        <p class="lead">3Dの箱庭に、探偵くん（探す役）と<br>仲間たち（隠れる役）がいるよ。<br>カメラを回して、隠れた仲間を<b>クリック</b>で見つけ出そう！</p>
+
+        <div class="field">
+          <label>むずかしさ</label>
+          <div class="seg" id="difficulty">
+            <button data-hiders="3" data-time="70" class="active">かんたん<small>3人 / 70秒</small></button>
+            <button data-hiders="5" data-time="60">ふつう<small>5人 / 60秒</small></button>
+            <button data-hiders="8" data-time="55">むずかしい<small>8人 / 55秒</small></button>
+          </div>
+        </div>
+
+        <button id="startBtn" class="primary">ゲーム開始</button>
+        <p class="help">操作：ドラッグで回転 / ホイールでズーム / 仲間をクリックで発見</p>
+      </div>
+    </div>
+
+    <!-- 結果画面 -->
+    <div id="result" class="overlay hidden">
+      <div class="panel">
+        <h1 id="resultTitle">クリア！</h1>
+        <p id="resultText" class="lead"></p>
+        <button id="againBtn" class="primary">もう一度あそぶ</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
