@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoutineShare - みんなのルーティーン共有</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#" class="logo" id="goHome">
+                <span class="logo-mark">☀️🌙</span>
+                <span class="logo-text">RoutineShare</span>
+            </a>
+            <nav class="header-nav">
+                <button class="nav-btn active" data-view="feed">みんなのルーティーン</button>
+                <button class="nav-btn" data-view="mine">マイルーティーン</button>
+                <button class="nav-btn primary" data-view="create">＋ 投稿する</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- フィード -->
+        <section id="view-feed" class="view">
+            <div class="hero">
+                <h1>朝と夜の習慣を、みんなで共有しよう</h1>
+                <p>理想の一日をつくるモーニング・ナイトルーティーンを発見しよう。</p>
+            </div>
+
+            <div class="toolbar">
+                <div class="filter-tabs" id="filterTabs">
+                    <button class="filter-tab active" data-filter="all">すべて</button>
+                    <button class="filter-tab" data-filter="morning">☀️ モーニング</button>
+                    <button class="filter-tab" data-filter="night">🌙 ナイト</button>
+                </div>
+                <div class="toolbar-right">
+                    <input type="search" id="searchInput" placeholder="キーワードで検索（タイトル・作者・タグ）">
+                    <select id="sortSelect">
+                        <option value="new">新着順</option>
+                        <option value="popular">人気順（いいね）</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="routineList" class="routine-grid"></div>
+            <p id="emptyState" class="empty-state" hidden>該当するルーティーンが見つかりませんでした。</p>
+        </section>
+
+        <!-- マイルーティーン -->
+        <section id="view-mine" class="view" hidden>
+            <h2 class="view-title">マイルーティーン</h2>
+            <p class="view-sub">あなたが投稿したルーティーンの一覧です。</p>
+            <div id="myRoutineList" class="routine-grid"></div>
+            <p id="myEmptyState" class="empty-state" hidden>まだ投稿がありません。「＋ 投稿する」から作成してみましょう。</p>
+        </section>
+
+        <!-- 投稿フォーム -->
+        <section id="view-create" class="view" hidden>
+            <h2 class="view-title" id="formTitle">ルーティーンを投稿する</h2>
+            <form id="routineForm" class="routine-form">
+                <input type="hidden" id="routineId">
+
+                <div class="form-row">
+                    <label for="fTitle">タイトル <span class="req">*</span></label>
+                    <input type="text" id="fTitle" maxlength="60" placeholder="例：1日を整える朝の30分ルーティーン" required>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-row">
+                        <label for="fAuthor">あなたの名前 <span class="req">*</span></label>
+                        <input type="text" id="fAuthor" maxlength="30" placeholder="例：はるか" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="fType">タイプ <span class="req">*</span></label>
+                        <select id="fType">
+                            <option value="morning">☀️ モーニング</option>
+                            <option value="night">🌙 ナイト</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="fDesc">ひとこと紹介</label>
+                    <textarea id="fDesc" rows="2" maxlength="140" placeholder="このルーティーンのこだわりや効果を教えてください。"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <label for="fTags">タグ（カンマ区切り）</label>
+                    <input type="text" id="fTags" placeholder="例：早起き, 瞑想, 運動">
+                </div>
+
+                <div class="form-row">
+                    <label>ステップ <span class="req">*</span></label>
+                    <div id="stepList" class="step-list"></div>
+                    <button type="button" id="addStep" class="btn-ghost">＋ ステップを追加</button>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-ghost" id="cancelForm">キャンセル</button>
+                    <button type="submit" class="btn-primary" id="submitForm">投稿する</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 詳細 -->
+        <section id="view-detail" class="view" hidden>
+            <button class="back-btn" id="backFromDetail">← もどる</button>
+            <div id="detailContent"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>RoutineShare — 朝と夜の習慣を共有するアプリ。データはブラウザ内に保存されます。</p>
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
