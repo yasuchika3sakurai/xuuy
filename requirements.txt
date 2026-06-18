@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.0
+yt-dlp>=2024.0.0
+youtube-transcript-api>=0.6.2
+anthropic>=0.40
+# 字幕が無い動画の音声認識フォールバック用（任意・ENABLE_WHISPER_FALLBACK=0 で無効化可）
+faster-whisper>=1.0.0

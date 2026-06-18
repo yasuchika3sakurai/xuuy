@@ -1,0 +1,15 @@
+# 生成物・ダウンロード
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# OS / エディタ
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube 切り抜き自動生成</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🎬 YouTube 切り抜き自動生成</h1>
+    <p class="lead">
+      長尺動画の URL を貼り付けるだけ。動画内のトピックを自動で検出し、
+      トピックの数だけ切り抜き動画を生成します。
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <form id="job-form">
+        <input
+          id="url"
+          type="url"
+          placeholder="https://www.youtube.com/watch?v=..."
+          autocomplete="off"
+          required
+        />
+        <button id="submit-btn" type="submit">切り抜きを生成</button>
+      </form>
+      <p class="hint">
+        ※ 処理にはサーバー側に <code>ffmpeg</code> と <code>ANTHROPIC_API_KEY</code> が必要です。
+      </p>
+    </section>
+
+    <section id="status" class="card hidden">
+      <h2 id="video-title">処理中…</h2>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <p id="status-message" class="status-message"></p>
+    </section>
+
+    <section id="results" class="card hidden">
+      <h2>生成された切り抜き <span id="clip-count" class="badge"></span></h2>
+      <div id="clips" class="clip-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Powered by yt-dlp · Whisper · Claude · ffmpeg</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
