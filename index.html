@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>にゃんログ｜猫の食事管理アプリ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>🐾 にゃんログ</h1>
+        <p class="tagline">写真を撮って、カロリー計算と栄養アドバイス</p>
+    </header>
+
+    <main class="container">
+        <!-- 猫プロフィール -->
+        <section class="card" id="profileCard">
+            <h2>① 愛猫のプロフィール</h2>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="catName">名前</label>
+                    <input type="text" id="catName" placeholder="例：ミケ">
+                </div>
+                <div class="field">
+                    <label for="catWeight">体重 (kg)</label>
+                    <input type="number" id="catWeight" min="0.5" max="15" step="0.1" value="4.0">
+                </div>
+                <div class="field">
+                    <label for="catAge">年齢ステージ</label>
+                    <select id="catAge">
+                        <option value="kitten">子猫（〜1歳）</option>
+                        <option value="adult" selected>成猫（1〜7歳）</option>
+                        <option value="senior">シニア（7歳〜）</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="catActivity">活動量・状態</label>
+                    <select id="catActivity">
+                        <option value="1.0">減量が必要</option>
+                        <option value="1.2" selected>避妊・去勢済み（標準）</option>
+                        <option value="1.4">未避妊・活発</option>
+                        <option value="1.6">増量が必要</option>
+                    </select>
+                </div>
+            </div>
+            <div class="der-result" id="derResult">
+                <span>1日の推奨カロリー（DER）</span>
+                <strong id="derValue">— kcal</strong>
+            </div>
+        </section>
+
+        <!-- 写真 + 食事入力 -->
+        <section class="card">
+            <h2>② 食事の写真を撮る</h2>
+            <div class="photo-area">
+                <label for="photoInput" class="photo-drop" id="photoDrop">
+                    <div class="photo-placeholder" id="photoPlaceholder">
+                        <span class="camera-icon">📷</span>
+                        <span>タップして写真を撮影 / 選択</span>
+                    </div>
+                    <img id="photoPreview" alt="食事の写真" hidden>
+                </label>
+                <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+            </div>
+
+            <h2 style="margin-top:24px;">③ 食べたものを記録</h2>
+            <div class="meal-input">
+                <div class="field">
+                    <label for="foodSelect">フードの種類</label>
+                    <select id="foodSelect"></select>
+                </div>
+                <div class="field">
+                    <label for="foodAmount">量 (g)</label>
+                    <input type="number" id="foodAmount" min="1" max="500" step="1" value="50">
+                </div>
+                <button id="addMealBtn" class="btn-primary">＋ 記録に追加</button>
+            </div>
+
+            <ul class="meal-list" id="mealList"></ul>
+        </section>
+
+        <!-- 結果 + アドバイス -->
+        <section class="card" id="resultCard" hidden>
+            <h2>④ 今日の結果とアドバイス</h2>
+            <div class="calorie-summary">
+                <div class="cal-box">
+                    <span>摂取カロリー</span>
+                    <strong id="totalCalories">0 kcal</strong>
+                </div>
+                <div class="cal-box">
+                    <span>推奨カロリー</span>
+                    <strong id="targetCalories">0 kcal</strong>
+                </div>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p class="progress-label" id="progressLabel"></p>
+
+            <div class="advice-box" id="adviceBox"></div>
+
+            <div class="nutrition-tips">
+                <h3>💡 栄養の豆知識</h3>
+                <ul id="nutritionTips"></ul>
+            </div>
+
+            <button id="resetDayBtn" class="btn-secondary">今日の記録をリセット</button>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>※ 本アプリの数値は一般的な目安です。健康に不安がある場合は獣医師にご相談ください。</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
